@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ayie's birthday</title>
+
+<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- BUTANG PIRING VINYL BERPUSING DI BAWAH KANAN -->
+  <div id="globalMusicBar" class="global-music-bar" style="display: none;">
+    <audio id="bgMusic" src="songss.mp3" preload="auto" loop></audio>
+    <button type="button" id="globalMusicBtn" class="vinyl-btn" onclick="toggleGlobalMusic()" aria-label="Play or Pause Music" title="Play / Pause Music">
+      <span class="vinyl-label">
+        <span id="musicWave" class="vinyl-hole">▶</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- SCREEN 1: tap the heart seal to open the surprise -->
+  <main id="intro" class="screen active">
+    <div class="intro-note" style="font-family: 'Merriweather', serif; text-align: center; font-weight: bold; font-size: 28px;">
+      A little something for you
+    </div>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-fold"></div>
+      <div class="env-bottom"></div>
+      <div class="env-side"></div>
+      <div class="env-side right"></div>
+      <button class="heart-seal" id="openHeart" aria-label="Open the birthday surprise" onclick="openGift()"></button>
+      <div class="tiny-hint" style="font-family: cursive; text-align: center;">tap the heart to open your surprise</div>
+    </div>
+    <div class="intro-footer" style="font-family: cursive; text-align: center;">
+      made with all my love <br> just for you, ayie
+    </div>
+  </main>
+
+  <!-- SCREEN 2: four clickable sections -->
+  <main id="menu" class="screen">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goTo('intro')">← Back</button>
+      <button class="nav-btn" onclick="goTo('menu')">⌂ Home</button>
+    </div>
+
+    <div class="menu-wrap">
+      <h1>Happy Birthday</h1><br>
+      <div class="subtitle">Ahmad Fikri</div><br>
+      <p class="intro-copy">Tap each little surprise to open something made just for you.</p>
+      <div class="cards">
+        <button class="card" onclick="goTo('letters')">
+          <img src="in.png" alt="Letters" class="card-icon">
+          <small>letters</small>
+        </button>
+
+        <button class="card" onclick="goTo('pictures')">
+          <img src="cam.png" alt="Pictures" class="card-icon">
+          <small>pictures</small>
+        </button>
+
+        <button class="card" onclick="goTo('qa')">
+          <img src="qa.png" alt="Q&A" class="card-icon">
+          <small>qa</small>
+        </button>
+
+        <button class="card" onclick="goTo('songs')">
+          <img src="what.png" alt="Invitation" class="card-icon">
+          <small>???</small>
+        </button>
+      </div>
+      <div class="bottom-love">♡ I love you always ♡</div>
+    </div>
+  </main>
+
+  <!-- PICTURES -->
+  <main id="pictures" class="screen">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goTo('menu')">← Back</button>
+      <button class="nav-btn" onclick="goTo('menu')">⌂ Home</button>
+    </div>
+    <section class="section-box">
+      <h2>Our Memories</h2>
+      <br>
+      <div class="photo-grid">
+        <div class="photo-slot"><img src="a.jpeg" alt="Memory 1" class="card-icon"></div>
+        <div class="photo-slot"><img src="b.jpeg" alt="Memory 2" class="card-icon"></div>
+        <div class="photo-slot"><img src="c.jpeg" alt="Memory 3" class="card-icon"></div>
+        <div class="photo-slot"><img src="d.jpeg" alt="Memory 4" class="card-icon"></div>
+        <div class="photo-slot"><img src="e.jpeg" alt="Memory 5" class="card-icon"></div>
+        <div class="photo-slot"><img src="f.jpeg" alt="Memory 6" class="card-icon"></div>
+        <div class="photo-slot"><img src="g.jpeg" alt="Memory 7" class="card-icon"></div>
+        <div class="photo-slot"><img src="h.jpeg" alt="Memory 8" class="card-icon"></div>
+        <div class="photo-slot"><img src="i.jpeg" alt="Memory 9" class="card-icon"></div>
+        <div class="photo-slot"><img src="j.jpeg" alt="Memory 10" class="card-icon"></div>
+        <div class="photo-slot"><img src="k.jpeg" alt="Memory 11" class="card-icon"></div>
+        <div class="photo-slot"><img src="l.jpeg" alt="Memory 12" class="card-icon"></div>
+        <div class="photo-slot"><img src="m.jpeg" alt="Memory 13" class="card-icon"></div>
+        <div class="photo-slot"><img src="n.jpeg" alt="Memory 14" class="card-icon"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LETTER -->
+  <main id="letters" class="screen">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goTo('menu')">← Back</button>
+      <button class="nav-btn" onclick="goTo('menu')">⌂ Home</button>
+    </div>
+    <section class="section-box">
+      <h2> A Love Letter for You</h2>
+      <div class="letter-paper">
+        <p>hai baby,<br>
+          <br>i just want you to know that i love you so much.. and sometimes, i dont really know how to put my feelings into words but i hope you can feel how sincere my love is for you. im so thankful and grateful that you came into my life and out of all the unexpected things that could happen, meeting you and falling in love with you has become one of the most beautiful things i have ever experienced.<br><br>you make my days happier, my heart feel safe and more beautiful. thank you for loving me, being patient with me, listening to me and accepting me for who i am. thank you for staying with me even on the days when im not at my best or down, stress and overstimulated. mai tahu mai ni jenis kuat pendam or struggle untuk express what i feel but im slowly trying my best to share it with you baby. i love the little things about us, our random conversations, our silly jokes, the memories we create and even the simplest moments when we are just spending time together. <br><br>i dont know what the future holds for us but i sincerely pray that Allah will take care of our relationship and guide us towards something beautiful. it doesnt always have to be something special because as long as im with you and its very meaningful too. <br><br>may Allah bring us together in the most beautiful way and allow us to become husband and wife one day. for now, i just want to love you the best way i can. i want to appreciate you, understand you, grow with you and keep choosing you every day. thank you for being you, baby. thank you for existing in my life and giving me a reason to believe in a love that feels gentle, safe and sincere. <br><br>i love you baby more than these words can explain and you mean so much to me ayie and i will always be grateful that i get to love you.</p>
+        <p>with all my love,<br><strong>mai comel cantik wangi pandai masak rajin baddie hot ♡</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Q&A INTERAKTIF (8 SOALAN + YES/YES) -->
+  <main id="qa" class="screen">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goTo('menu')">← Back</button>
+      <button class="nav-btn" onclick="goTo('menu')">⌂ Home</button>
+    </div>
+    <section class="section-box">
+      <h2>Little Q&A for Ayie</h2>
+      <p style="text-align:center">Type your honest answers below & send them to me ♡</p>
+
+      <form id="qaForm" onsubmit="sendAnswers(event)">
+        <div class="qa-item">
+          <label for="q1">1. What was your first impression of me?</label>
+          <textarea id="q1" rows="2" placeholder="Type your answer here, baby..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q2">2. What is your favourite memory with me so far?</label>
+          <textarea id="q2" rows="2" placeholder="Type your answer here..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q3">3. What is one thing you love most about us?</label>
+          <textarea id="q3" rows="2" placeholder="Type your answer here..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q4">4. What makes you smile every time you think of me?</label>
+          <textarea id="q4" rows="2" placeholder="Type your answer here..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q5">5. Where do you want us to go on our next date?</label>
+          <textarea id="q5" rows="2" placeholder="Type your answer here..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q6">6. What is one promise you want to keep for us?</label>
+          <textarea id="q6" rows="2" placeholder="Type your answer here..." required></textarea>
+        </div>
+
+        <div class="qa-item">
+          <label for="q7">7. Any birthday wish or message for me?</label>
+          <textarea id="q7" rows="3" placeholder="Write anything from your heart..." required></textarea>
+        </div>
+
+        <!-- SOALAN 8: BUTANG PILIHAN YES OR YES -->
+        <div class="qa-item">
+          <label>8. Sayang mai ke tak? ♡</label>
+          <div class="yn-group">
+            <label class="yn-option">
+              <input type="radio" name="q8" value="Yes ♡" required>
+              <span>Yes ♡</span>
+            </label>
+            <label class="yn-option">
+              <input type="radio" name="q8" value="Yes" required>
+              <span>Yes</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="send-qa-btn">Send Your Answers to Mai Sayang 💌</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- INVITATION SLIDER -->
+  <main id="songs" class="screen">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="goTo('menu')">← Back</button>
+      <button class="nav-btn" onclick="goTo('menu')">⌂ Home</button>
+    </div>
+    <section class="section-box" style="text-align: center;">
+      <h2>You're Invited</h2>
+      
+      <div class="inv-slider">
+        <!-- Butang Kiri (Disorok masa Page 1) -->
+        <button type="button" id="btnPrev" class="slide-arrow prev" onclick="tukarKad(-1)" style="display: none;">❮</button>
+
+        <!-- Gambar Kad -->
+        <div class="inv-slides-container">
+          <img id="kad1" src="p1.png" alt="Page 1" class="inv-slide active">
+          <img id="kad2" src="p2.png" alt="Page 2" class="inv-slide">
+        </div>
+
+        <!-- Butang Kanan (Muncul masa Page 1) -->
+        <button type="button" id="btnNext" class="slide-arrow next" onclick="tukarKad(1)">❯</button>
+      </div>
+
+      <!-- Penunjuk Halaman -->
+      <p id="pageIndicator" style="font-size: 13px; color: #b52b27; font-weight: bold; margin: 5px 0 15px;">Page 1 / 2</p>
+
+      <!-- Butang RSVP WhatsApp -->
+      <a class="song-link" href="https://wa.me/60137354901?text=tunggu baby kat kolej tau sayang" target="_blank" rel="noopener" style="max-width: 320px; margin: 10px auto 0; font-weight: bold; background: #b52b27; color: #ffffff;">
+        Confirm Attendance
+      </a>
+    </section>
+  </main>
+
+<script>
+  const screens = ['intro', 'menu', 'songs', 'pictures', 'letters', 'qa'];
+
+  function goTo(id) {
+    screens.forEach(name => {
+      const element = document.getElementById(name);
+      if (element) element.classList.toggle('active', name === id);
+    });
+
+    // Sorok piring vinyl di skrin pertama (#intro), munculkan di semua skrin lain
+    const musicBar = document.getElementById('globalMusicBar');
+    if (musicBar) {
+      musicBar.style.display = (id === 'intro') ? 'none' : 'block';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openGift() {
+    // MAIN LAGU TERUS MASA JARI TEKAN HATI (SEBELUM SETTIMEOUT SUPAYA BROWSER TAK SEKAT)
+    const bgMusic = document.getElementById('bgMusic');
+    if (bgMusic) {
+      bgMusic.play().then(() => {
+        updateMusicUI(true);
+      }).catch(() => {
+        updateMusicUI(false);
+      });
+    }
+
+    const envelope = document.getElementById('envelope');
+    document.getElementById('intro').classList.add('opening');
+    envelope.classList.add('opening');
+    setTimeout(() => {
+      document.getElementById('intro').classList.remove('opening');
+      envelope.classList.remove('opening');
+      goTo('menu');
+    }, 500);
+  }
+
+  // FUNGSI PIRING VINYL TERAPUNG (BAWAH KANAN)
+  function toggleGlobalMusic() {
+    const bgMusic = document.getElementById('bgMusic');
+    if (!bgMusic) return;
+
+    if (bgMusic.paused) {
+      bgMusic.play();
+      updateMusicUI(true);
+    } else {
+      bgMusic.pause();
+      updateMusicUI(false);
+    }
+  }
+
+  function updateMusicUI(isPlaying) {
+    const btn = document.getElementById('globalMusicBtn');
+    const wave = document.getElementById('musicWave');
+    if (!btn || !wave) return;
+
+    if (isPlaying) {
+      btn.classList.add('playing');
+      wave.textContent = "♪";
+    } else {
+      btn.classList.remove('playing');
+      wave.textContent = "▶";
+    }
+  }
+
+  // FUNGSI SLIDE KAD JEMPUTAN
+  let nomborKad = 1;
+  function tukarKad(arah) {
+    const kad1 = document.getElementById('kad1');
+    const kad2 = document.getElementById('kad2');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const teksPage = document.getElementById('pageIndicator');
+
+    if (arah === 1 && nomborKad === 1) {
+      nomborKad = 2;
+      kad1.style.display = 'none';
+      kad2.style.display = 'block';
+      btnPrev.style.display = 'grid';
+      btnNext.style.display = 'none';
+      if (teksPage) teksPage.textContent = "Page 2 / 2";
+    } else if (arah === -1 && nomborKad === 2) {
+      nomborKad = 1;
+      kad2.style.display = 'none';
+      kad1.style.display = 'block';
+      btnPrev.style.display = 'none';
+      btnNext.style.display = 'grid';
+      if (teksPage) teksPage.textContent = "Page 1 / 2";
+    }
+  }
+
+  // FUNGSI HANTAR 8 JAWAPAN Q&A KE WHATSAPP
+  function sendAnswers(event) {
+    event.preventDefault();
+    const a1 = document.getElementById('q1').value;
+    const a2 = document.getElementById('q2').value;
+    const a3 = document.getElementById('q3').value;
+    const a4 = document.getElementById('q4').value;
+    const a5 = document.getElementById('q5').value;
+    const a6 = document.getElementById('q6').value;
+    const a7 = document.getElementById('q7').value;
+    const q8Selected = document.querySelector('input[name="q8"]:checked');
+    const a8 = q8Selected ? q8Selected.value : '-';
+
+    const message = 
+      `Ayie's Q&A Answers 💌\n\n` +
+      `1. First impression:\n${a1}\n\n` +
+      `2. Favourite memory:\n${a2}\n\n` +
+      `3. Thing I love about us:\n${a3}\n\n` +
+      `4. What makes me smile:\n${a4}\n\n` +
+      `5. Next date idea:\n${a5}\n\n` +
+      `6. Promise for us:\n${a6}\n\n` +
+      `7. Birthday wish / message:\n${a7}\n\n` +
+      `8. Sayang Mai ke tak?\n${a8}`;
+
+    const phoneNumber = "60137354901"; 
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, '_blank');
+  }
+</script>
+</body>
+</html>
